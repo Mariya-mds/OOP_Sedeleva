@@ -147,7 +147,6 @@ namespace PeopleLibrary
                 if (value < 0 || value > MaxAge)
                 {
                     throw new ArgumentException("Возраст должен быть" +
-                        //TODO: RSDN +
                         $" положительным и в диапазоне от {MinAge} до " +
                         $"{MaxAge}!", nameof(Age));
                 }
