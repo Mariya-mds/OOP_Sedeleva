@@ -140,7 +140,7 @@ internal class Program
     /// </summary>
     private static Person ReadPersonFromConsole()
     {
-        Person person = new Person("Имя", "Фамилия", Person.MinAge, Gender.Male);
+        Person person = new Person();
 
         var actionList = new List<Tuple<string, Action<string>>>()
         {

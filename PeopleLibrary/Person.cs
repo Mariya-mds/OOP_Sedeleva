@@ -20,6 +20,16 @@ namespace PeopleLibrary
         public const int MinAge = 0;
 
         /// <summary>
+        /// Шаблон для проверки русского имени или фамилии.
+        /// </summary>
+        private const string RussianPattern = @"^[А-Яа-яЁё]+([ -][А-Яа-яЁё]+)*$";
+
+        /// <summary>
+        /// Шаблон для проверки английского имени или фамилии.
+        /// </summary>
+        private const string EnglishPattern = @"^[A-Za-z]+([ -][A-Za-z]+)*$";
+
+        /// <summary>
         /// Хранит имя человека в отформатированном виде
         /// </summary>
         private string _name = string.Empty;
@@ -33,6 +43,13 @@ namespace PeopleLibrary
         /// Хранит возраст человека. Не может быть отрицательным
         /// </summary>
         private int _age;
+
+        /// <summary>
+        /// Создает пустой объект человека для последующего заполнения свойств.
+        /// </summary>
+        public Person()
+        {
+        }
 
         /// <summary>
         /// Создает нового человека с заданными характеристиками
@@ -90,7 +107,9 @@ namespace PeopleLibrary
             }
             set
             {
-                _name = Validate(value, "Имя", nameof(Name));
+                string validName = Validate(value, "Имя", nameof(Name));
+                CompareLanguage(validName, _surname);
+                _name = validName;
             }
         }
 
@@ -107,7 +126,9 @@ namespace PeopleLibrary
             }
             set
             {
-                _surname = Validate(value, "Фамилия", nameof(Surname));
+                string validSurname = Validate(value, "Фамилия", nameof(Surname));
+                CompareLanguage(_name, validSurname);
+                _surname = validSurname;
             }
         }
 
@@ -126,8 +147,9 @@ namespace PeopleLibrary
                 if (value < 0 || value > MaxAge)
                 {
                     throw new ArgumentException("Возраст должен быть" +
-                        //TODO: RSDN
-                        $" положительным и в диапазоне от {MinAge} до {MaxAge}!", nameof(Age));
+                        //TODO: RSDN +
+                        $" положительным и в диапазоне от {MinAge} до " +
+                        $"{MaxAge}!", nameof(Age));
                 }
                 _age = value;
             }
@@ -161,7 +183,7 @@ namespace PeopleLibrary
 
             string[] maleSurnames =
             {
-                "ИвАнОв", "Петров", "Сидоров", "Смирнов", "SmiTh-JoNeS"
+                "ИвАнОв", "Петров", "Сидоров", "Смирнов", "Кузнецов"
             };
 
             string[] femaleSurnames =
@@ -190,14 +212,31 @@ namespace PeopleLibrary
         }
 
         /// <summary>
+        /// Проверяет, что имя и фамилия написаны на одном языке
+        /// </summary>
+        public static void CompareLanguage(string name, string surname)
+        {
+            if (!string.IsNullOrEmpty(name)
+                && !string.IsNullOrEmpty(surname))
+            {
+                if (Regex.IsMatch(name, RussianPattern)
+                    != Regex.IsMatch(surname, RussianPattern))
+                {
+                    throw new ArgumentException(
+                        "Язык имени и фамилии не совпадают");
+                }
+            }
+        }
+
+        /// <summary>
         /// Проверяет, является ли строка корректным именем или фамилией
         /// Строка считается корректной, если состоит из русских/английских
         /// букв, а слова разделены пробелами или дефисами
         /// </summary>
         private static bool IsValidName(string value)
         {
-            return Regex.IsMatch(value,
-                @"^([A-Za-z]+([ -][A-Za-z]+)*|[А-Яа-яЁё]+([ -][А-Яа-яЁё]+)*)$");
+            return Regex.IsMatch(value, RussianPattern)
+                || Regex.IsMatch(value, EnglishPattern);
         }
 
         /// <summary>
@@ -205,13 +244,20 @@ namespace PeopleLibrary
         /// </summary>
         private static string FormatName(string value)
         {
-            string[] words = value.ToLower().Split(' ', '-');
+            string[] words = value.ToLower().Split(' ');
 
             for (int i = 0; i < words.Length; i++)
             {
-                char[] letters = words[i].ToCharArray();
-                letters[0] = char.ToUpper(letters[0]);
-                words[i] = string.Join("", letters);
+                string[] parts = words[i].Split('-');
+
+                for (int j = 0; j < parts.Length; j++)
+                {
+                    char[] letters = parts[j].ToCharArray();
+                    letters[0] = char.ToUpper(letters[0]);
+                    parts[j] = string.Join("", letters);
+                }
+
+                words[i] = string.Join("-", parts);
             }
 
             return string.Join(" ", words);

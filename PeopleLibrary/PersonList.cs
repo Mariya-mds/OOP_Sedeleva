@@ -6,17 +6,17 @@
     /// </summary>
     public class PersonList
     {
-        //TODO: RSDN
+        //TODO: RSDN +
         /// <summary>
         /// Начальная вместимость массива
         /// </summary>
-        int defaultBuffer = 3;
+        private const int defaultBuffer = 3;
 
-        //TODO: RSDN
+        //TODO: RSDN +
         /// <summary>
         /// Коэффициент расширения
         /// </summary>
-        int growthFactor = 2;
+        private const int growthFactor = 2;
 
         /// <summary>
         /// Массив для хранения людей
@@ -43,8 +43,8 @@
         /// Если массив заполнен, создается новый массив вдвое большего размера,
         /// в который копируются все существующие элементы
         /// </summary>
-        /// //TODO: naming
-        private void ProvCapacity()
+        /// //TODO: naming +
+        private void CheckCapacity()
         {
             if (_count < _people.Length)
             {
@@ -67,7 +67,7 @@
         /// </summary>
         public void AddPerson(Person person)
         {
-            ProvCapacity();
+            CheckCapacity();
 
             _people[_count] = person;
             _count++;
