@@ -6,15 +6,13 @@
     /// </summary>
     public class PersonList
     {
-        //TODO: RSDN +
-        //TODO: XML +
+        //TODO: RSDN
         /// <summary>
         /// Начальная вместимость массива
         /// </summary>
-        int defaultBufer = 3;
+        int defaultBuffer = 3;
 
-        //TODO: RSDN +
-        //TODO: XML +
+        //TODO: RSDN
         /// <summary>
         /// Коэффициент расширения
         /// </summary>
@@ -36,7 +34,7 @@
         /// </summary>
         public PersonList()
         {
-            _people = new Person[defaultBufer];
+            _people = new Person[defaultBuffer];
             _count = 0;
         }
 
@@ -45,6 +43,7 @@
         /// Если массив заполнен, создается новый массив вдвое большего размера,
         /// в который копируются все существующие элементы
         /// </summary>
+        /// //TODO: naming
         private void ProvCapacity()
         {
             if (_count < _people.Length)
@@ -109,7 +108,6 @@
 
             _count--;
 
-            //TOOD: not safe +
             _people[_count] = null;
 
             Shrink();
@@ -122,13 +120,12 @@
         /// </summary>
         private void Shrink()
         {
-            if (_people.Length <= defaultBufer || 
+            if (_people.Length <= defaultBuffer || 
                 _count > _people.Length / growthFactor)
             {
                 return;
             }
 
-            //TODO: to const +
             int newSize = _people.Length / growthFactor;
 
             if (newSize < _count)

@@ -9,15 +9,11 @@ namespace PeopleLibrary
     /// </summary>
     public class Person
     {
-        //TODO: XML +
-        //TODO: refactor +
         /// <summary>
         /// Максимальное возможное число для ввода возраста
         /// </summary>
         public const int MaxAge = 100;
 
-        //TODO: XML +
-        //TODO: refactor +
         /// <summary>
         /// Минимальное возможное число для ввода возраста
         /// </summary>
@@ -129,8 +125,8 @@ namespace PeopleLibrary
             {
                 if (value < 0 || value > MaxAge)
                 {
-                    //TODO: redo +
                     throw new ArgumentException("Возраст должен быть" +
+                        //TODO: RSDN
                         $" положительным и в диапазоне от {MinAge} до {MaxAge}!", nameof(Age));
                 }
                 _age = value;

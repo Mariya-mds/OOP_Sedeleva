@@ -140,40 +140,39 @@ internal class Program
     /// </summary>
     private static Person ReadPersonFromConsole()
     {
-        //TODO: refactor +
         Person person = new Person("Имя", "Фамилия", Person.MinAge, Gender.Male);
 
         var actionList = new List<Tuple<string, Action<string>>>()
-    {
-        new("Введите имя: ",
-            input =>
-            {
-                person.Name = input;
-            }),
-        new("Введите фамилию: ",
-            input =>
-            {
-                person.Surname = input;
-            }),
-        new("Введите возраст: ",
-            input =>
-            {
-                person.Age = int.Parse(input);
-            }),
-        new("Введите гендер (Male/Female): ",
-            input =>
-            {
-                Gender parsedGender = Enum.Parse<Gender>(input, true);
-
-                if (!Enum.IsDefined(typeof(Gender), parsedGender))
+        {
+            new("Введите имя: ",
+                input =>
                 {
-                    throw new ArgumentException(
-                        "Некорректное значение пола. Введите Male или Female");
-                }
+                    person.Name = input;
+                }),
+            new("Введите фамилию: ",
+                input =>
+                {
+                    person.Surname = input;
+                }),
+            new("Введите возраст: ",
+                input =>
+                {
+                    person.Age = int.Parse(input);
+                }),
+            new("Введите гендер (Male/Female): ",
+                input =>
+                {
+                    Gender parsedGender = Enum.Parse<Gender>(input, true);
 
-                person.Gender = parsedGender;
-            }),
-    };
+                    if (!Enum.IsDefined(typeof(Gender), parsedGender))
+                    {
+                        throw new ArgumentException(
+                            "Некорректное значение пола. Введите Male или Female");
+                    }
+
+                    person.Gender = parsedGender;
+                }),
+        };
 
         foreach (var action in actionList)
         {
